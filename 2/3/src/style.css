@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", Roboto, sans-serif;
+  --color-primary-light: #aa3bff;
+  --color-primary-dark: #c084fc;
+}
+
+body {
+  @apply bg-[#f2f2f7] text-[#1c1c1e] transition-colors duration-300;
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.dark body {
+  @apply bg-[#000000] text-[#f2f2f7];
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+@layer components {
+  .custom-scrollbar::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-black/10 dark:bg-white/10 rounded-full hover:bg-black/20 dark:hover:bg-white/20 transition-colors;
+  }
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
+  }
+  
+  .btn-num {
+    @apply bg-white dark:bg-[#1c1c1e]/60 text-[#1c1c1e] dark:text-[#f2f2f7] hover:bg-black/5 dark:hover:bg-white/10 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none border border-black/5 dark:border-white/5 rounded-2xl py-3 text-lg font-medium transition-all flex items-center justify-center select-none active:scale-95 duration-100;
+  }
+  .btn-op {
+    @apply rounded-2xl py-3 text-lg font-medium transition-all flex items-center justify-center select-none active:scale-95 duration-100;
+  }
+  .btn-sci {
+    @apply bg-transparent text-[#52525b] dark:text-[#a1a1aa] text-sm hover:bg-black/5 dark:hover:bg-white/5 border border-black/5 dark:border-white/5 py-2 rounded-xl transition-all flex items-center justify-center select-none active:scale-95 duration-100;
+  }
+}

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Master Pro</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="toast-container"></div>
+
+    <div class="app-container">
+      <!-- Header -->
+      <header>
+        <div class="header-top">
+          <div class="logo-section">
+            <h1>
+              <i class="fas fa-check-double"></i>
+              <span data-i18n="appTitle">Task Master</span>
+            </h1>
+          </div>
+          <div class="header-actions">
+            <select id="language-select" class="lang-select">
+              <option value="en">🇺🇸 English</option>
+              <option value="ar">🇸🇦 العربية</option>
+              <option value="he">🇮🇱 עברית</option>
+            </select>
+            <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+              <i class="fas fa-moon"></i>
+            </button>
+          </div>
+        </div>
+        <p id="date-display" class="date-display"></p>
+      </header>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="tasks">
+          <i class="fas fa-list"></i> <span data-i18n="tasks">Tasks</span>
+        </button>
+        <button class="nav-tab" data-tab="calendar">
+          <i class="fas fa-calendar-alt"></i>
+          <span data-i18n="calendar">Calendar</span>
+        </button>
+        <button class="nav-tab" data-tab="stats">
+          <i class="fas fa-chart-pie"></i>
+          <span data-i18n="statistics">Statistics</span>
+        </button>
+      </nav>
+
+      <!-- Tasks View -->
+      <div id="tasks-view" class="view-section active">
+        <!-- Add Task Form -->
+        <div class="add-task-form">
+          <div class="form-row">
+            <input
+              type="text"
+              id="task-input"
+              placeholder="What needs to be done?"
+              data-i18n-placeholder="taskPlaceholder"
+            />
+            <select id="priority-select">
+              <option value="low" data-i18n="priorityLow">Low</option>
+              <option value="medium" selected data-i18n="priorityMedium">
+                Medium
+              </option>
+              <option value="high" data-i18n="priorityHigh">High</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input type="date" id="due-date" />
+            <select id="category-select">
+              <option value="personal" data-i18n="catPersonal">Personal</option>
+              <option value="work" data-i18n="catWork">Work</option>
+              <option value="shopping" data-i18n="catShopping">Shopping</option>
+              <option value="health" data-i18n="catHealth">Health</option>
+              <option value="other" data-i18n="catOther">Other</option>
+            </select>
+          </div>
+          <textarea
+            id="task-description"
+            rows="2"
+            placeholder="Add description (optional)"
+            data-i18n-placeholder="descPlaceholder"
+          ></textarea>
+          <button id="add-btn" class="btn-primary">
+            <i class="fas fa-plus"></i>
+            <span data-i18n="addTask">Add Task</span>
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+          <div class="filter-tabs">
+            <button
+              class="filter-btn active"
+              data-filter="all"
+              data-i18n="filterAll"
+            >
+              All
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="active"
+              data-i18n="filterActive"
+            >
+              Active
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="completed"
+              data-i18n="filterCompleted"
+            >
+              Completed
+            </button>
+          </div>
+          <div class="sort-options">
+            <select id="sort-select">
+              <option value="date-newest" data-i18n="sortNewest">
+                Newest First
+              </option>
+              <option value="date-oldest" data-i18n="sortOldest">
+                Oldest First
+              </option>
+              <option value="priority-high" data-i18n="sortPriority">
+                Priority
+              </option>
+              <option value="due-date" data-i18n="sortDueDate">Due Date</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Task List -->
+        <ul id="task-list"></ul>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state hidden">
+          <i class="fas fa-clipboard-check"></i>
+          <p data-i18n="noTasks">No tasks found. Time to relax!</p>
+        </div>
+
+        <!-- Footer Stats -->
+        <div class="footer-stats">
+          <span id="items-left">0 items left</span>
+          <div class="footer-actions">
+            <button
+              id="clear-completed-btn"
+              class="btn-text"
+              data-i18n="clearCompleted"
+            >
+              Clear Completed
+            </button>
+            <button id="export-btn" class="btn-text" data-i18n="export">
+              Export
+            </button>
+            <button id="import-btn" class="btn-text" data-i18n="import">
+              Import
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar View -->
+      <div id="calendar-view" class="view-section">
+        <div class="calendar-header">
+          <button id="prev-month" class="icon-btn">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <h2 id="current-month"></h2>
+          <button id="next-month" class="icon-btn">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="calendar-grid">
+          <div class="calendar-weekdays">
+            <div data-i18n="sun">Sun</div>
+            <div data-i18n="mon">Mon</div>
+            <div data-i18n="tue">Tue</div>
+            <div data-i18n="wed">Wed</div>
+            <div data-i18n="thu">Thu</div>
+            <div data-i18n="fri">Fri</div>
+            <div data-i18n="sat">Sat</div>
+          </div>
+          <div id="calendar-days" class="calendar-days"></div>
+        </div>
+      </div>
+
+      <!-- Statistics View -->
+      <div id="stats-view" class="view-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #6366f1">
+              <i class="fas fa-tasks"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-total">0</h3>
+              <p data-i18n="totalTasks">Total Tasks</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #10b981">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-completed">0</h3>
+              <p data-i18n="completed">Completed</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #f59e0b">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-pending">0</h3>
+              <p data-i18n="pending">Pending</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #ef4444">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-overdue">0</h3>
+              <p data-i18n="overdue">Overdue</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-charts">
+          <div class="chart-container">
+            <h3 data-i18n="byCategory">By Category</h3>
+            <div id="category-chart" class="chart-bars"></div>
+          </div>
+          <div class="chart-container">
+            <h3 data-i18n="byPriority">By Priority</h3>
+            <div id="priority-chart" class="chart-bars"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task Detail Modal -->
+    <div id="task-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 data-i18n="taskDetails">Task Details</h2>
+          <button class="close-modal" id="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="import-file" accept=".json" style="display: none" />
+
+    <script src="script.js"></script>
+  </body>
+</html>

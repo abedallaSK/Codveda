@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ────────────────────────────────────────────────────────── */
+:root {
+  /* Premium Dark Theme (Indigo/Slate Hybrid) */
+  --c-bg: #0a0f1e;
+  --c-surface: #111827;
+  --c-surface2: #1f2937;
+  --c-border: rgba(255, 255, 255, 0.06);
+  --c-border2: rgba(255, 255, 255, 0.12);
+  --c-text: #f9fafb;
+  --c-muted: #94a3b8;
+  --c-accent: #6366f1;
+  --c-accent2: #818cf8;
+  --c-accent-dark: #4f46e5; /* Added for hover states */
+  --c-accent-glow: rgba(99, 102, 241, 0.25);
+
+  --c-gold: #fbbf24;
+  --c-green: #10b981;
+  --c-danger: #ef4444;
+  --c-rose: #f43f5e;
+
+  /* Spacing DNA */
+  --s-3xs: 4px;
+  --s-2xs: 8px;
+  --s-xs: 12px;
+  --s-sm: 16px;
+  --s-md: 20px;
+  --s-lg: 24px;
+  --s-xl: 32px;
+  --s-2xl: 48px;
+  --s-3xl: 64px;
+
+  --sidebar-w: 280px;
+  --radius: 24px;
+  --radius-sm: 14px;
+  --radius-xs: 8px;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(16px);
+  --shadow-glow: 0 10px 40px -10px var(--c-accent-glow);
+}
+
+/* Light Mode */
+[data-theme="light"] {
+  --c-bg: #f8fafc;
+  --c-surface: #ffffff;
+  --c-surface2: #f1f5f9;
+  --c-border: rgba(0, 0, 0, 0.06);
+  --c-border2: rgba(0, 0, 0, 0.1);
+  --c-text: #0f172a;
+  --c-muted: #64748b;
+  --c-accent-dark: #4f46e5; /* Keep consistent */
+  --glass: rgba(0, 0, 0, 0.02);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Accent Overrides */
+[data-accent="emerald"] {
+  --c-accent: #10b981;
+  --c-accent2: #34d399;
+  --c-accent-dark: #059669;
+  --c-accent-glow: rgba(16, 185, 129, 0.3);
+}
+[data-accent="rose"] {
+  --c-accent: #f43f5e;
+  --c-accent2: #fb7185;
+  --c-accent-dark: #e11d48;
+  --c-accent-glow: rgba(244, 63, 94, 0.3);
+}
+[data-accent="amber"] {
+  --c-accent: #f59e0b;
+  --c-accent2: #fbbf24;
+  --c-accent-dark: #d97706;
+  --c-accent-glow: rgba(245, 158, 11, 0.3);
+}
+[data-accent="sky"] {
+  --c-accent: #0ea5e9;
+  --c-accent2: #38bdf8;
+  --c-accent-dark: #0284c7;
+  --c-accent-glow: rgba(14, 165, 233, 0.3);
+}
+
+/* RTL Support Helper Classes */
+[dir="rtl"] {
+  font-family: "Inter", "Noto Sans Arabic", "Assistant", "Heebo", sans-serif;
+}
+[dir="rtl"] .sidebar {
+  border-right: none;
+  border-left: 1px solid var(--c-border);
+}
+[dir="rtl"] .sidebar-logo {
+  text-align: right;
+}
+[dir="rtl"] .search-wrap svg {
+  left: auto;
+  right: 14px;
+}
+[dir="rtl"] .search-input {
+  padding: 0 42px 0 14px;
+}
+[dir="rtl"] .filter-pill.active::before {
+  left: auto;
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+[dir="rtl"] .filter-pill-count {
+  margin-left: 0;
+  margin-right: auto;
+}
+[dir="rtl"] .btn-primary svg,
+[dir="rtl"] .btn-secondary svg,
+[dir="rtl"] .btn-danger svg {
+  margin-left: 7px;
+  margin-right: 0;
+}
+[dir="rtl"] .sort-select {
+  background-position: left 12px center;
+  padding: 0 12px 0 32px;
+}
+[dir="rtl"] .icon-btn.edit {
+  margin-left: 0;
+}
