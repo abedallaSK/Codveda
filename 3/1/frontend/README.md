@@ -1,4 +1,4 @@
-# 🍽️ Food Recipe App (وصفات الطعام)
+# 🍽️ Food Recipe App
 
 A full-stack CRUD app for managing food recipes.  
 **Backend**: Django + PostgreSQL | **Frontend**: React + Vite + TailwindCSS
@@ -8,6 +8,7 @@ A full-stack CRUD app for managing food recipes.
 ## 📦 Setup — Backend
 
 ### 1. Create & activate a virtual environment
+
 ```bash
 cd food_backend
 python -m venv venv
@@ -16,25 +17,30 @@ venv\Scripts\activate
 ```
 
 ### 2. Install Python dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 3. Make sure PostgreSQL is running, then run migrations
+
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
 ### 4. (Optional) Create a Django admin user
+
 ```bash
 python manage.py createsuperuser
 ```
 
 ### 5. Start the backend server
+
 ```bash
 python manage.py runserver
 ```
+
 API will be at: **http://127.0.0.1:8000/api/recipes/**
 
 ---
@@ -42,14 +48,17 @@ API will be at: **http://127.0.0.1:8000/api/recipes/**
 ## ⚡ Setup — Frontend
 
 ### 1. Install Node dependencies (from project root `3/1/`)
+
 ```bash
 npm install
 ```
 
 ### 2. Start the dev server
+
 ```bash
 npm run dev
 ```
+
 App will be at: **http://localhost:5173**
 
 > The Vite proxy forwards `/api/*` to `http://127.0.0.1:8000` automatically.
@@ -58,22 +67,23 @@ App will be at: **http://localhost:5173**
 
 ## 🔑 API Endpoints
 
-| Method | URL | Action |
-|--------|-----|--------|
-| GET | `/api/recipes/` | List all recipes |
-| POST | `/api/recipes/` | Create a recipe |
-| GET | `/api/recipes/:id/` | Get one recipe |
-| PUT | `/api/recipes/:id/` | Update a recipe |
-| DELETE | `/api/recipes/:id/` | Delete a recipe |
-| GET | `/api/recipes/?type=salad` | Filter by type |
-| GET | `/api/recipes/?search=chicken` | Search by name/ingredient |
-| GET | `/api/recipes/?difficulty=easy` | Filter by difficulty |
-| GET | `/api/recipes/types/` | Get available types |
-| GET | `/api/recipes/stats/` | Get recipe count by type |
+| Method | URL                             | Action                    |
+| ------ | ------------------------------- | ------------------------- |
+| GET    | `/api/recipes/`                 | List all recipes          |
+| POST   | `/api/recipes/`                 | Create a recipe           |
+| GET    | `/api/recipes/:id/`             | Get one recipe            |
+| PUT    | `/api/recipes/:id/`             | Update a recipe           |
+| DELETE | `/api/recipes/:id/`             | Delete a recipe           |
+| GET    | `/api/recipes/?type=salad`      | Filter by type            |
+| GET    | `/api/recipes/?search=chicken`  | Search by name/ingredient |
+| GET    | `/api/recipes/?difficulty=easy` | Filter by difficulty      |
+| GET    | `/api/recipes/types/`           | Get available types       |
+| GET    | `/api/recipes/stats/`           | Get recipe count by type  |
 
 ---
 
 ## 🗂️ Project Structure
+
 ```
 3/1/
 ├── food_backend/           # Django backend

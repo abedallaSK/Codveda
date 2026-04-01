@@ -4,30 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pro Dashboard UI</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- FIXED LEFT SIDEBAR -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="brand">
         <i class="fas fa-cube"></i>
-        <span data-i18n="brand">ProDash</span>
+        <span data-i18n="brand">AbedallaSK</span>
       </div>
 
       <nav class="nav-menu">
-        <a
-          href="#"
-          class="nav-item active"
-          onclick="switchView('dashboard', this)"
-        >
-          <i class="fas fa-chart-line"></i>
-          <span data-i18n="nav_dashboard">Dashboard</span>
-        </a>
-        <a href="#" class="nav-item" onclick="switchView('tools', this)">
+        <a href="#" class="nav-item active" onclick="switchView('tools', this)">
           <i class="fas fa-microchip"></i>
           <span data-i18n="nav_tools">Smart Tools</span>
         </a>
@@ -39,132 +28,35 @@
           <i class="fas fa-puzzle-piece"></i>
           <span data-i18n="nav_games">Arcade</span>
         </a>
+        <a href="#" class="nav-item" onclick="switchView('settings', this)">
+          <i class="fas fa-cog"></i>
+          <span data-i18n="nav_settings">Settings</span>
+        </a>
       </nav>
-
-      <div class="sidebar-footer">
-        <div class="setting-item" onclick="toggleTheme()">
-          <i class="fas fa-moon" id="theme-icon"></i>
-          <span data-i18n="theme_toggle">Theme</span>
-        </div>
-        <div class="setting-item" onclick="toggleLang()">
-          <i class="fas fa-globe"></i>
-          <span id="lang-label">EN</span>
-        </div>
-        <div class="user-profile">
-          <img
-            src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff"
-            alt="User"
-          />
-          <div class="user-info">
-            <h4 data-i18n="user_name">Admin User</h4>
-            <p data-i18n="user_role">Pro Member</p>
-          </div>
-        </div>
-      </div>
     </aside>
 
     <!-- MAIN CONTENT -->
     <main class="content-area">
-      <!-- VIEW 1: DASHBOARD -->
-      <section id="dashboard" class="view active">
-        <header class="top-bar">
-          <h1 data-i18n="dash_title">Overview</h1>
-          <p data-i18n="dash_desc">
-            Real-time system statistics and quick actions.
-          </p>
-        </header>
-
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="icon-box blue"><i class="fas fa-users"></i></div>
-            <div class="stat-info">
-              <h3>1,250</h3>
-              <p data-i18n="stat_users">Total Users</p>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="icon-box green"><i class="fas fa-dollar-sign"></i></div>
-            <div class="stat-info">
-              <h3>$45,200</h3>
-              <p data-i18n="stat_revenue">Revenue</p>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="icon-box purple"><i class="fas fa-bolt"></i></div>
-            <div class="stat-info">
-              <h3>98%</h3>
-              <p data-i18n="stat_uptime">Uptime</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>
-              <i class="fas fa-info-circle"></i>
-              <span data-i18n="info_system">System Info</span>
-            </h3>
-            <ul class="info-list">
-              <li>
-                <span data-i18n="info_server">Server:</span>
-                <strong>US-East-1</strong>
-              </li>
-              <li>
-                <span data-i18n="info_version">Version:</span>
-                <strong>v2.4.0</strong>
-              </li>
-              <li>
-                <span data-i18n="info_status">Status:</span>
-                <strong class="text-success" data-i18n="status_operational"
-                  >Operational</strong
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="info-card">
-            <h3>
-              <i class="fas fa-bell"></i>
-              <span data-i18n="info_activity">Recent Activity</span>
-            </h3>
-            <div class="activity-item">
-              <i class="fas fa-check-circle text-success"></i>
-              <span data-i18n="activity_new_user">New user registered</span>
-              <small>2 min ago</small>
-            </div>
-            <div class="activity-item">
-              <i class="fas fa-exclamation-circle text-warning"></i>
-              <span data-i18n="activity_cpu">High CPU usage</span>
-              <small>1 hour ago</small>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 2: SMART TOOLS -->
-      <section id="tools" class="view">
+      
+      <!-- VIEW 1: SMART TOOLS -->
+      <section id="tools" class="view active">
         <header class="top-bar">
           <h1 data-i18n="tools_title">Smart Tools</h1>
-          <p data-i18n="tools_desc">
-            API Fetchers, Calculators, and Unit Converters.
-          </p>
+          <p data-i18n="tools_desc">API Fetchers, Calculators, and Unit Converters.</p>
         </header>
 
         <div class="tool-tabs">
           <button class="tab-btn active" onclick="switchTool('api-fetcher')">
-            <i class="fas fa-cloud"></i>
-            <span data-i18n="tab_api">API Fetchers</span>
+            <i class="fas fa-cloud"></i><span data-i18n="tab_api">API Fetchers</span>
           </button>
           <button class="tab-btn" onclick="switchTool('calculators')">
-            <i class="fas fa-calculator"></i>
-            <span data-i18n="tab_calc">Calculators</span>
+            <i class="fas fa-calculator"></i><span data-i18n="tab_calc">Calculators</span>
           </button>
           <button class="tab-btn" onclick="switchTool('converters')">
-            <i class="fas fa-exchange-alt"></i>
-            <span data-i18n="tab_convert">Converters</span>
+            <i class="fas fa-exchange-alt"></i><span data-i18n="tab_convert">Converters</span>
           </button>
           <button class="tab-btn" onclick="switchTool('time-tools')">
-            <i class="fas fa-clock"></i>
-            <span data-i18n="tab_time">Time Tools</span>
+            <i class="fas fa-clock"></i><span data-i18n="tab_time">Time Tools</span>
           </button>
         </div>
 
@@ -172,17 +64,8 @@
         <div id="api-fetcher" class="tool-content active">
           <div class="api-grid">
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-user"></i>
-                <span data-i18n="api_user">Random User</span>
-              </h3>
-              <button
-                onclick="fetchRandomUser()"
-                class="btn-secondary"
-                data-i18n="btn_fetch"
-              >
-                Fetch
-              </button>
+              <h3><i class="fas fa-user"></i><span data-i18n="api_user">Random User</span></h3>
+              <button onclick="fetchRandomUser()" class="btn-secondary" data-i18n="btn_fetch">Fetch</button>
               <div id="user-loader" class="loader-mini hidden"></div>
               <div id="user-result" class="api-result hidden">
                 <img id="user-img" src="" alt="User" />
@@ -191,17 +74,11 @@
                 <span class="badge" id="user-location">Location</span>
               </div>
             </div>
-
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-cloud-sun"></i>
-                <span data-i18n="api_weather">Weather</span>
-              </h3>
+              <h3><i class="fas fa-cloud-sun"></i><span data-i18n="api_weather">Weather</span></h3>
               <div class="input-small">
                 <input type="text" id="city-input" placeholder="Enter city" />
-                <button onclick="fetchWeather()">
-                  <i class="fas fa-search"></i>
-                </button>
+                <button onclick="fetchWeather()"><i class="fas fa-search"></i></button>
               </div>
               <div id="weather-loader" class="loader-mini hidden"></div>
               <div id="weather-result" class="api-result hidden">
@@ -210,35 +87,15 @@
                 <p id="w-desc">Description</p>
               </div>
             </div>
-
             <div class="tool-card">
-              <h3>
-                <i class="fab fa-bitcoin"></i>
-                <span data-i18n="api_crypto">Crypto</span>
-              </h3>
-              <button
-                onclick="fetchCrypto()"
-                class="btn-secondary"
-                data-i18n="btn_refresh"
-              >
-                Refresh
-              </button>
+              <h3><i class="fab fa-bitcoin"></i><span data-i18n="api_crypto">Crypto</span></h3>
+              <button onclick="fetchCrypto()" class="btn-secondary" data-i18n="btn_refresh">Refresh</button>
               <div id="crypto-loader" class="loader-mini hidden"></div>
               <div id="crypto-result" class="crypto-list hidden"></div>
             </div>
-
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-quote-left"></i>
-                <span data-i18n="api_quote">Quote</span>
-              </h3>
-              <button
-                onclick="fetchQuote()"
-                class="btn-secondary"
-                data-i18n="btn_new"
-              >
-                New
-              </button>
+              <h3><i class="fas fa-quote-left"></i><span data-i18n="api_quote">Quote</span></h3>
+              <button onclick="fetchQuote()" class="btn-secondary" data-i18n="btn_new">New</button>
               <div id="quote-result" class="quote-box hidden">
                 <p id="quote-text">"Quote..."</p>
                 <p id="quote-author">- Author</p>
@@ -251,135 +108,56 @@
         <div id="calculators" class="tool-content">
           <div class="calc-grid">
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-heartbeat"></i>
-                <span data-i18n="calc_bmi">BMI Calculator</span>
-              </h3>
+              <h3><i class="fas fa-heartbeat"></i><span data-i18n="calc_bmi">BMI Calculator</span></h3>
               <div class="calc-inputs">
-                <input
-                  type="number"
-                  id="bmi-height"
-                  placeholder="Height (cm)"
-                />
-                <input
-                  type="number"
-                  id="bmi-weight"
-                  placeholder="Weight (kg)"
-                />
+                <input type="number" id="bmi-height" placeholder="Height (cm)" />
+                <input type="number" id="bmi-weight" placeholder="Weight (kg)" />
               </div>
-              <button
-                onclick="calculateBMI()"
-                class="btn-primary"
-                data-i18n="btn_calculate"
-              >
-                Calculate
-              </button>
+              <button onclick="calculateBMI()" class="btn-primary" data-i18n="btn_calculate">Calculate</button>
               <div id="bmi-result" class="result-box hidden">
                 <h4>BMI: <span id="bmi-value">0.0</span></h4>
                 <p id="bmi-status">Normal</p>
-                <div class="progress-bar">
-                  <div id="bmi-bar" class="bar"></div>
-                </div>
+                <div class="progress-bar"><div id="bmi-bar" class="bar"></div></div>
               </div>
             </div>
-
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-coins"></i>
-                <span data-i18n="calc_tip">Tip Calculator</span>
-              </h3>
+              <h3><i class="fas fa-coins"></i><span data-i18n="calc_tip">Tip Calculator</span></h3>
               <div class="calc-inputs">
-                <input
-                  type="number"
-                  id="tip-bill"
-                  placeholder="Bill Amount ($)"
-                />
+                <input type="number" id="tip-bill" placeholder="Bill Amount ($)" />
                 <input type="number" id="tip-percent" placeholder="Tip %" />
-                <input
-                  type="number"
-                  id="tip-people"
-                  placeholder="People"
-                  value="1"
-                />
+                <input type="number" id="tip-people" placeholder="People" value="1" />
               </div>
-              <button
-                onclick="calculateTip()"
-                class="btn-primary"
-                data-i18n="btn_calculate"
-              >
-                Calculate
-              </button>
+              <button onclick="calculateTip()" class="btn-primary" data-i18n="btn_calculate">Calculate</button>
               <div id="tip-result" class="result-box hidden">
                 <p>Tip: <strong id="tip-amount">$0.00</strong></p>
                 <p>Total: <strong id="tip-total">$0.00</strong></p>
                 <p>Per Person: <strong id="tip-per-person">$0.00</strong></p>
               </div>
             </div>
-
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-hand-holding-usd"></i>
-                <span data-i18n="calc_loan">Loan Calculator</span>
-              </h3>
+              <h3><i class="fas fa-hand-holding-usd"></i><span data-i18n="calc_loan">Loan Calculator</span></h3>
               <div class="calc-inputs">
-                <input
-                  type="number"
-                  id="loan-amount"
-                  placeholder="Loan Amount"
-                />
-                <input
-                  type="number"
-                  id="loan-rate"
-                  placeholder="Interest Rate %"
-                />
-                <input
-                  type="number"
-                  id="loan-term"
-                  placeholder="Term (months)"
-                />
+                <input type="number" id="loan-amount" placeholder="Loan Amount" />
+                <input type="number" id="loan-rate" placeholder="Interest Rate %" />
+                <input type="number" id="loan-term" placeholder="Term (months)" />
               </div>
-              <button
-                onclick="calculateLoan()"
-                class="btn-primary"
-                data-i18n="btn_calculate"
-              >
-                Calculate
-              </button>
+              <button onclick="calculateLoan()" class="btn-primary" data-i18n="btn_calculate">Calculate</button>
               <div id="loan-result" class="result-box hidden">
                 <p>Monthly: <strong id="loan-monthly">$0.00</strong></p>
                 <p>Total Interest: <strong id="loan-interest">$0.00</strong></p>
                 <p>Total Payment: <strong id="loan-total">$0.00</strong></p>
               </div>
             </div>
-
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-birthday-cake"></i>
-                <span data-i18n="calc_age">Age Calculator</span>
-              </h3>
+              <h3><i class="fas fa-birthday-cake"></i><span data-i18n="calc_age">Age Calculator</span></h3>
               <div class="calc-inputs">
                 <input type="date" id="age-dob" placeholder="Date of Birth" />
               </div>
-              <button
-                onclick="calculateAge()"
-                class="btn-primary"
-                data-i18n="btn_calculate"
-              >
-                Calculate
-              </button>
+              <button onclick="calculateAge()" class="btn-primary" data-i18n="btn_calculate">Calculate</button>
               <div id="age-result" class="result-box hidden">
-                <p>
-                  <strong id="age-years">0</strong>
-                  <span data-i18n="lbl_years">years</span>
-                </p>
-                <p>
-                  <strong id="age-months">0</strong>
-                  <span data-i18n="lbl_months">months</span>
-                </p>
-                <p>
-                  <strong id="age-days">0</strong>
-                  <span data-i18n="lbl_days">days</span>
-                </p>
+                <p><strong id="age-years">0</strong> <span data-i18n="lbl_years">years</span></p>
+                <p><strong id="age-months">0</strong> <span data-i18n="lbl_months">months</span></p>
+                <p><strong id="age-days">0</strong> <span data-i18n="lbl_days">days</span></p>
               </div>
             </div>
           </div>
@@ -389,124 +167,69 @@
         <div id="converters" class="tool-content">
           <div class="converter-container">
             <div class="converter-card">
-              <h3>
-                <i class="fas fa-weight"></i>
-                <span data-i18n="conv_weight">Weight</span>
-              </h3>
+              <h3><i class="fas fa-weight"></i><span data-i18n="conv_weight">Weight</span></h3>
               <div class="converter-inputs">
                 <input type="number" id="weight-val" placeholder="Value" />
                 <select id="weight-from">
-                  <option value="kg">Kilograms</option>
-                  <option value="lbs">Pounds</option>
-                  <option value="g">Grams</option>
-                  <option value="oz">Ounces</option>
+                  <option value="kg">Kilograms</option><option value="lbs">Pounds</option>
+                  <option value="g">Grams</option><option value="oz">Ounces</option>
                 </select>
                 <i class="fas fa-arrow-right"></i>
                 <select id="weight-to">
-                  <option value="lbs">Pounds</option>
-                  <option value="kg">Kilograms</option>
-                  <option value="g">Grams</option>
-                  <option value="oz">Ounces</option>
+                  <option value="lbs">Pounds</option><option value="kg">Kilograms</option>
+                  <option value="g">Grams</option><option value="oz">Ounces</option>
                 </select>
               </div>
-              <button
-                onclick="convertWeight()"
-                class="btn-secondary"
-                data-i18n="btn_convert"
-              >
-                Convert
-              </button>
+              <button onclick="convertWeight()" class="btn-secondary" data-i18n="btn_convert">Convert</button>
               <p class="converter-result" id="weight-res">Result: -</p>
             </div>
-
             <div class="converter-card">
-              <h3>
-                <i class="fas fa-ruler"></i>
-                <span data-i18n="conv_length">Length</span>
-              </h3>
+              <h3><i class="fas fa-ruler"></i><span data-i18n="conv_length">Length</span></h3>
               <div class="converter-inputs">
                 <input type="number" id="length-val" placeholder="Value" />
                 <select id="length-from">
-                  <option value="m">Meters</option>
-                  <option value="cm">Centimeters</option>
-                  <option value="ft">Feet</option>
-                  <option value="in">Inches</option>
+                  <option value="m">Meters</option><option value="cm">Centimeters</option>
+                  <option value="ft">Feet</option><option value="in">Inches</option>
                 </select>
                 <i class="fas fa-arrow-right"></i>
                 <select id="length-to">
-                  <option value="ft">Feet</option>
-                  <option value="m">Meters</option>
-                  <option value="cm">Centimeters</option>
-                  <option value="in">Inches</option>
+                  <option value="ft">Feet</option><option value="m">Meters</option>
+                  <option value="cm">Centimeters</option><option value="in">Inches</option>
                 </select>
               </div>
-              <button
-                onclick="convertLength()"
-                class="btn-secondary"
-                data-i18n="btn_convert"
-              >
-                Convert
-              </button>
+              <button onclick="convertLength()" class="btn-secondary" data-i18n="btn_convert">Convert</button>
               <p class="converter-result" id="length-res">Result: -</p>
             </div>
-
             <div class="converter-card">
-              <h3>
-                <i class="fas fa-temperature-high"></i>
-                <span data-i18n="conv_temp">Temperature</span>
-              </h3>
+              <h3><i class="fas fa-temperature-high"></i><span data-i18n="conv_temp">Temperature</span></h3>
               <div class="converter-inputs">
                 <input type="number" id="temp-val" placeholder="Value" />
                 <select id="temp-from">
-                  <option value="c">Celsius</option>
-                  <option value="f">Fahrenheit</option>
-                  <option value="k">Kelvin</option>
+                  <option value="c">Celsius</option><option value="f">Fahrenheit</option><option value="k">Kelvin</option>
                 </select>
                 <i class="fas fa-arrow-right"></i>
                 <select id="temp-to">
-                  <option value="f">Fahrenheit</option>
-                  <option value="c">Celsius</option>
-                  <option value="k">Kelvin</option>
+                  <option value="f">Fahrenheit</option><option value="c">Celsius</option><option value="k">Kelvin</option>
                 </select>
               </div>
-              <button
-                onclick="convertTemp()"
-                class="btn-secondary"
-                data-i18n="btn_convert"
-              >
-                Convert
-              </button>
+              <button onclick="convertTemp()" class="btn-secondary" data-i18n="btn_convert">Convert</button>
               <p class="converter-result" id="temp-res">Result: -</p>
             </div>
-
             <div class="converter-card">
-              <h3>
-                <i class="fas fa-database"></i>
-                <span data-i18n="conv_data">Data</span>
-              </h3>
+              <h3><i class="fas fa-database"></i><span data-i18n="conv_data">Data</span></h3>
               <div class="converter-inputs">
                 <input type="number" id="data-val" placeholder="Value" />
                 <select id="data-from">
-                  <option value="mb">Megabytes</option>
-                  <option value="gb">Gigabytes</option>
-                  <option value="tb">Terabytes</option>
-                  <option value="kb">Kilobytes</option>
+                  <option value="mb">Megabytes</option><option value="gb">Gigabytes</option>
+                  <option value="tb">Terabytes</option><option value="kb">Kilobytes</option>
                 </select>
                 <i class="fas fa-arrow-right"></i>
                 <select id="data-to">
-                  <option value="gb">Gigabytes</option>
-                  <option value="mb">Megabytes</option>
-                  <option value="tb">Terabytes</option>
-                  <option value="kb">Kilobytes</option>
+                  <option value="gb">Gigabytes</option><option value="mb">Megabytes</option>
+                  <option value="tb">Terabytes</option><option value="kb">Kilobytes</option>
                 </select>
               </div>
-              <button
-                onclick="convertData()"
-                class="btn-secondary"
-                data-i18n="btn_convert"
-              >
-                Convert
-              </button>
+              <button onclick="convertData()" class="btn-secondary" data-i18n="btn_convert">Convert</button>
               <p class="converter-result" id="data-res">Result: -</p>
             </div>
           </div>
@@ -516,106 +239,41 @@
         <div id="time-tools" class="tool-content">
           <div class="time-grid">
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-hourglass-half"></i>
-                <span data-i18n="time_convert">Time Converter</span>
-              </h3>
-              <div class="calc-inputs">
-                <input type="number" id="time-seconds" placeholder="Seconds" />
-              </div>
-              <button
-                onclick="convertTime()"
-                class="btn-primary"
-                data-i18n="btn_convert"
-              >
-                Convert
-              </button>
+              <h3><i class="fas fa-hourglass-half"></i><span data-i18n="time_convert">Time Converter</span></h3>
+              <div class="calc-inputs"><input type="number" id="time-seconds" placeholder="Seconds" /></div>
+              <button onclick="convertTime()" class="btn-primary" data-i18n="btn_convert">Convert</button>
               <div id="time-result" class="result-box hidden">
-                <p>
-                  <span id="time-hours">0</span>
-                  <span data-i18n="lbl_hours">hours</span>
-                </p>
-                <p>
-                  <span id="time-minutes">0</span>
-                  <span data-i18n="lbl_minutes">minutes</span>
-                </p>
-                <p>
-                  <span id="time-remaining-sec">0</span>
-                  <span data-i18n="lbl_seconds">seconds</span>
-                </p>
+                <p><span id="time-hours">0</span> <span data-i18n="lbl_hours">hours</span></p>
+                <p><span id="time-minutes">0</span> <span data-i18n="lbl_minutes">minutes</span></p>
+                <p><span id="time-remaining-sec">0</span> <span data-i18n="lbl_seconds">seconds</span></p>
               </div>
             </div>
-
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-calendar-alt"></i>
-                <span data-i18n="time_diff">Date Difference</span>
-              </h3>
+              <h3><i class="fas fa-calendar-alt"></i><span data-i18n="time_diff">Date Difference</span></h3>
               <div class="calc-inputs">
                 <input type="date" id="date-start" placeholder="Start Date" />
                 <input type="date" id="date-end" placeholder="End Date" />
               </div>
-              <button
-                onclick="calculateDateDiff()"
-                class="btn-primary"
-                data-i18n="btn_calculate"
-              >
-                Calculate
-              </button>
+              <button onclick="calculateDateDiff()" class="btn-primary" data-i18n="btn_calculate">Calculate</button>
               <div id="date-result" class="result-box hidden">
-                <p>
-                  <strong id="diff-days">0</strong>
-                  <span data-i18n="lbl_days">days</span>
-                </p>
-                <p>
-                  <strong id="diff-weeks">0</strong>
-                  <span data-i18n="lbl_weeks">weeks</span>
-                </p>
-                <p>
-                  <strong id="diff-months">0</strong>
-                  <span data-i18n="lbl_months">months</span>
-                </p>
+                <p><strong id="diff-days">0</strong> <span data-i18n="lbl_days">days</span></p>
+                <p><strong id="diff-weeks">0</strong> <span data-i18n="lbl_weeks">weeks</span></p>
+                <p><strong id="diff-months">0</strong> <span data-i18n="lbl_months">months</span></p>
               </div>
             </div>
-
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-stopwatch"></i>
-                <span data-i18n="time_countdown">Countdown</span>
-              </h3>
+              <h3><i class="fas fa-stopwatch"></i><span data-i18n="time_countdown">Countdown</span></h3>
               <div class="calc-inputs">
-                <input
-                  type="number"
-                  id="countdown-min"
-                  placeholder="Minutes"
-                  min="0"
-                />
-                <input
-                  type="number"
-                  id="countdown-sec"
-                  placeholder="Seconds"
-                  min="0"
-                  max="59"
-                />
+                <input type="number" id="countdown-min" placeholder="Minutes" min="0" />
+                <input type="number" id="countdown-sec" placeholder="Seconds" min="0" max="59" />
               </div>
-              <button
-                onclick="startCountdown()"
-                class="btn-primary"
-                id="countdown-btn"
-                data-i18n="btn_start"
-              >
-                Start
-              </button>
+              <button onclick="startCountdown()" class="btn-primary" id="countdown-btn" data-i18n="btn_start">Start</button>
               <div id="countdown-display" class="countdown-display hidden">
                 <h2 id="countdown-time">00:00</h2>
               </div>
             </div>
-
             <div class="tool-card">
-              <h3>
-                <i class="fas fa-globe"></i>
-                <span data-i18n="time_world">World Clock</span>
-              </h3>
+              <h3><i class="fas fa-globe"></i><span data-i18n="time_world">World Clock</span></h3>
               <select id="timezone-select" onchange="showWorldTime()">
                 <option value="UTC">UTC</option>
                 <option value="America/New_York">New York</option>
@@ -632,117 +290,202 @@
         </div>
       </section>
 
-      <!-- VIEW 3: FORMS -->
+      <!-- VIEW 2: FORMS -->
       <section id="forms" class="view">
         <header class="top-bar">
           <h1 data-i18n="form_title">Registration Form</h1>
-          <p data-i18n="form_desc">
-            Complete validation with real-time feedback.
-          </p>
+          <p data-i18n="form_desc">Complete validation with real-time feedback.</p>
         </header>
-
         <div class="form-container">
           <form id="main-form" onsubmit="validateForm(event)">
             <div class="form-group">
               <label data-i18n="lbl_username">Username</label>
               <div class="input-wrapper">
                 <i class="fas fa-user"></i>
-                <input
-                  type="text"
-                  id="f-user"
-                  placeholder="Enter username"
-                  onblur="checkUser()"
-                />
+                <input type="text" id="f-user" placeholder="Enter username" onblur="checkUser()" />
               </div>
               <small class="error-msg" id="err-user"></small>
             </div>
-
             <div class="form-group">
               <label data-i18n="lbl_email">Email Address</label>
               <div class="input-wrapper">
                 <i class="fas fa-envelope"></i>
-                <input
-                  type="email"
-                  id="f-email"
-                  placeholder="Enter email"
-                  onblur="checkEmail()"
-                />
+                <input type="email" id="f-email" placeholder="Enter email" onblur="checkEmail()" />
               </div>
               <small class="error-msg" id="err-email"></small>
             </div>
-
             <div class="form-group">
               <label data-i18n="lbl_password">Password</label>
               <div class="input-wrapper">
                 <i class="fas fa-lock"></i>
-                <input
-                  type="password"
-                  id="f-pass"
-                  placeholder="Min 6 chars"
-                  oninput="checkPass()"
-                />
+                <input type="password" id="f-pass" placeholder="Min 6 chars" oninput="checkPass()" />
               </div>
               <div class="pass-strength" id="pass-bar"></div>
               <small class="error-msg" id="err-pass"></small>
             </div>
-
             <div class="form-group checkbox-group">
               <input type="checkbox" id="f-check" />
-              <label for="f-check" data-i18n="lbl_terms"
-                >I agree to terms</label
-              >
+              <label for="f-check" data-i18n="lbl_terms">I agree to terms</label>
             </div>
-
-            <button
-              type="submit"
-              class="btn-primary full-width"
-              data-i18n="btn_submit"
-            >
-              Submit
-            </button>
+            <button type="submit" class="btn-primary full-width" data-i18n="btn_submit">Submit</button>
           </form>
         </div>
       </section>
 
-      <!-- VIEW 4: GAMES -->
+      <!-- VIEW 3: GAMES -->
       <section id="games" class="view">
         <header class="top-bar">
           <h1 data-i18n="game_title">Arcade</h1>
-          <p data-i18n="game_desc">Test your reflexes and memory.</p>
+          <p data-i18n="game_desc">Play HTML5 games directly in your browser.</p>
         </header>
-
+        
+        <!-- Built-in Games -->
         <div class="games-layout">
           <div class="game-box">
             <h3 data-i18n="game_reaction">Reaction Test</h3>
-            <div id="reaction-box" class="reaction-area">
-              <span data-i18n="game_click">Click Start</span>
-            </div>
-            <button
-              onclick="startReaction()"
-              class="btn-secondary"
-              data-i18n="btn_start"
-            >
-              Start
-            </button>
-            <p>
-              <span data-i18n="lbl_time">Time</span>:
-              <span id="r-time">0</span>ms
-            </p>
+            <div id="reaction-box" class="reaction-area"><span data-i18n="game_click">Click Start</span></div>
+            <button onclick="startReaction()" class="btn-secondary" data-i18n="btn_start">Start</button>
+            <p><span data-i18n="lbl_time">Time</span>: <span id="r-time">0</span>ms</p>
           </div>
-
           <div class="game-box">
             <h3 data-i18n="game_memory">Memory Match</h3>
             <div class="memory-grid" id="mem-grid"></div>
-            <button
-              onclick="initMemory()"
-              class="btn-secondary"
-              data-i18n="btn_reset"
-            >
-              Reset
+            <button onclick="initMemory()" class="btn-secondary" data-i18n="btn_reset">Reset</button>
+          </div>
+        </div>
+
+        <!-- HTML5 Games Section -->
+        <div class="games-grid-section" id="games-list-section">
+          <h2 class="section-title"><i class="fas fa-gamepad"></i> <span data-i18n="external_games">HTML5 Games</span></h2>
+          
+          <!-- Filter Buttons -->
+          <div class="games-filter">
+            <button class="filter-btn active" data-filter="all" onclick="filterGames('all')">All</button>
+            <button class="filter-btn" data-filter="action" onclick="filterGames('action')">Action</button>
+            <button class="filter-btn" data-filter="puzzle" onclick="filterGames('puzzle')">Puzzle</button>
+            <button class="filter-btn" data-filter="classic" onclick="filterGames('classic')">Classic</button>
+            <button class="filter-btn" data-filter="strategy" onclick="filterGames('strategy')">Strategy</button>
+          </div>
+          
+          <!-- Games Grid Container -->
+          <div class="games-grid" id="games-grid-container">
+            <!-- Games injected by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Inline Game Player (Hidden by default) -->
+        <div id="game-player-section" class="game-player-section hidden">
+          <div class="game-player-header">
+            <button class="btn-back" onclick="backToGamesList()">
+              <i class="fas fa-arrow-left"></i> <span data-i18n="btn_back">Back</span>
+            </button>
+            <h3 id="player-game-title">Game Name</h3>
+            <button class="btn-fullscreen" onclick="toggleGameFullscreen()">
+              <i class="fas fa-expand"></i> <span data-i18n="btn_fullscreen">Fullscreen</span>
+            </button>
+          </div>
+          <div class="game-player-body">
+            <div class="game-loading" id="game-loading">
+              <div class="loader-mini"></div>
+              <p data-i18n="lbl_loading">Loading game...</p>
+            </div>
+            <iframe id="game-iframe" src="" frameborder="0" allow="autoplay; fullscreen; gamepad" allowfullscreen onload="onGameIframeLoad()"></iframe>
+          </div>
+          <div class="game-player-footer">
+            <button class="btn-stop" onclick="stopGame()">
+              <i class="fas fa-stop"></i> <span data-i18n="btn_stop">Stop Game</span>
             </button>
           </div>
         </div>
+
       </section>
+
+      <!-- VIEW 4: SETTINGS -->
+      <section id="settings" class="view">
+        <header class="top-bar">
+          <h1 data-i18n="settings_title">Settings</h1>
+          <p data-i18n="settings_desc">Customize your experience: theme, language, accessibility & more.</p>
+        </header>
+
+        <div class="settings-container">
+          <!-- Theme Settings -->
+          <div class="settings-card">
+            <h3><i class="fas fa-palette"></i> <span data-i18n="settings_theme">Theme</span></h3>
+            <div class="setting-group">
+              <label data-i18n="settings_theme_mode">Theme Mode</label>
+              <div class="theme-options">
+                <button class="theme-btn" data-theme="light" onclick="setTheme('light')">
+                  <i class="fas fa-sun"></i> <span data-i18n="theme_light">Light</span>
+                </button>
+                <button class="theme-btn" data-theme="dark" onclick="setTheme('dark')">
+                  <i class="fas fa-moon"></i> <span data-i18n="theme_dark">Dark</span>
+                </button>
+                <button class="theme-btn" data-theme="auto" onclick="setTheme('auto')">
+                  <i class="fas fa-desktop"></i> <span data-i18n="theme_auto">Auto</span>
+                </button>
+              </div>
+            </div>
+            <div class="setting-group">
+              <label data-i18n="settings_contrast">High Contrast</label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="contrast-toggle" onchange="toggleContrast()" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Language Settings -->
+          <div class="settings-card">
+            <h3><i class="fas fa-globe"></i> <span data-i18n="settings_language">Language</span></h3>
+            <div class="setting-group">
+              <label data-i18n="settings_select_lang">Select Language</label>
+              <select id="lang-select" onchange="setLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+                <option value="he">עברית</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label data-i18n="settings_rtl">Right-to-Left Layout</label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="rtl-toggle" onchange="toggleRTL()" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Accessibility Settings -->
+          <div class="settings-card">
+            <h3><i class="fas fa-universal-access"></i> <span data-i18n="settings_accessibility">Accessibility</span></h3>
+            <div class="setting-group">
+              <label data-i18n="settings_font_size">Font Size: <span id="font-size-value">16</span>px</label>
+              <input type="range" id="font-size-slider" min="12" max="24" value="16" oninput="setFontSize(this.value)" />
+            </div>
+            <div class="setting-group">
+              <label data-i18n="settings_animations">Enable Animations</label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="animation-toggle" checked onchange="toggleAnimations()" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-group">
+              <label data-i18n="settings_reduce_motion">Reduce Motion</label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="motion-toggle" onchange="toggleMotion()" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Reset Settings -->
+          <div class="settings-card">
+            <h3><i class="fas fa-rotate-right"></i> <span data-i18n="settings_reset">Reset</span></h3>
+            <p data-i18n="settings_reset_desc">Restore all settings to default values.</p>
+            <button class="btn-danger" onclick="resetSettings()" data-i18n="btn_reset_settings">Reset All Settings</button>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- TOAST ALERT -->
