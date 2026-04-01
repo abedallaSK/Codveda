@@ -31,6 +31,7 @@ export default function Calculator({ saveLocally }) {
   const [convCat, setConvCat] = useState("Length");
   const [convFrom, setConvFrom] = useState("meters");
   const [convTo, setConvTo] = useState("feet");
+  const [convValue, setConvValue] = useState(""); // Added: input value for converter
 
   // BMI Calculator State
   const [bmiWeight, setBmiWeight] = useState("");
@@ -205,6 +206,7 @@ export default function Calculator({ saveLocally }) {
       ? evaluateExpression(expression)
       : result,
   );
+
   if (
     !isNaN(parsedResult) &&
     Math.abs(parsedResult) < Number.MAX_SAFE_INTEGER
@@ -217,8 +219,10 @@ export default function Calculator({ saveLocally }) {
   }
 
   const getConversionResult = () => {
-    const val = parsedResult;
+    // FIX: Use convValue input instead of parsedResult
+    const val = convValue === "" ? 0 : parseFloat(convValue);
     if (isNaN(val)) return "0";
+    
     if (convCat === "Temperature") {
       let c;
       if (convFrom === "celsius") c = val;
@@ -457,6 +461,7 @@ export default function Calculator({ saveLocally }) {
                 setConvCat("Length");
                 setConvFrom("meters");
                 setConvTo("feet");
+                setConvValue(""); // Reset converter value on mode change
               }
             }}
             className={`px-[1em] py-[0.5em] rounded-lg text-[0.8em] font-bold transition-all capitalize ${mode === m ? "bg-[var(--color-primary-light)] text-white shadow-sm" : "text-[#a1a1aa] hover:text-[#52525b] dark:hover:text-[#e4e4e7]"}`}
@@ -510,6 +515,16 @@ export default function Calculator({ saveLocally }) {
               </option>
             ))}
           </select>
+          
+          {/* FIX: Added input field for conversion value */}
+          <input
+            type="number"
+            value={convValue}
+            onChange={(e) => setConvValue(e.target.value)}
+            className="w-full p-3 rounded-xl bg-white dark:bg-[#2c2c2e] text-[#1c1c1e] dark:text-[#f2f2f7] font-bold focus:outline-none border border-black/10 dark:border-white/10 mb-2"
+            placeholder={`Enter value in ${convFrom}`}
+          />
+          
           <div className="flex gap-2 items-center">
             <select
               className="flex-1 bg-white dark:bg-[#2c2c2e] text-sm p-2 rounded-lg focus:outline-none"
@@ -715,18 +730,19 @@ export default function Calculator({ saveLocally }) {
               <label className="text-[0.75em] text-[#a1a1aa] font-bold block mb-1">
                 Term
               </label>
-              <div className="flex gap-1">
+              {/* FIX: Added flex-wrap and adjusted spacing to prevent overflow */}
+              <div className="flex gap-1 flex-wrap">
                 <input
                   type="number"
                   value={loanTerm}
                   onChange={(e) => setLoanTerm(e.target.value)}
-                  className="flex-1 p-3 rounded-xl bg-white dark:bg-[#2c2c2e] text-[#1c1c1e] dark:text-[#f2f2f7] font-bold focus:outline-none border border-black/10 dark:border-white/10"
+                  className="flex-1 min-w-[80px] p-3 rounded-xl bg-white dark:bg-[#2c2c2e] text-[#1c1c1e] dark:text-[#f2f2f7] font-bold focus:outline-none border border-black/10 dark:border-white/10"
                   placeholder="0"
                 />
                 <select
                   value={loanType}
                   onChange={(e) => setLoanType(e.target.value)}
-                  className="p-3 rounded-xl bg-white dark:bg-[#2c2c2e] text-[#1c1c1e] dark:text-[#f2f2f7] font-bold focus:outline-none border border-black/10 dark:border-white/10"
+                  className="p-3 rounded-xl bg-white dark:bg-[#2c2c2e] text-[#1c1c1e] dark:text-[#f2f2f7] font-bold focus:outline-none border border-black/10 dark:border-white/10 min-w-[70px]"
                 >
                   <option value="years">Yrs</option>
                   <option value="months">Mos</option>
@@ -862,7 +878,7 @@ export default function Calculator({ saveLocally }) {
         >
           {["converter", "bmi", "tip", "loan", "age"].includes(mode)
             ? mode === "converter"
-              ? `${convFrom} → ${convTo}`
+              ? `${convValue || "0"} ${convFrom} → ${convTo}`
               : mode === "bmi"
                 ? "BMI Calculator"
                 : mode === "tip"
@@ -1375,6 +1391,33 @@ export default function Calculator({ saveLocally }) {
           </div>
         </div>
       )}
+      
+      {/* Add CSS for custom button styles */}
+      <style>{`
+        .btn-num {
+          @apply bg-white dark:bg-[#2c2c2e] text-[#1c1c1e] dark:text-[#f2f2f7] font-bold rounded-2xl shadow-sm hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center;
+        }
+        .btn-op {
+          @apply bg-[var(--color-primary-light)]/10 hover:bg-[var(--color-primary-light)]/20 text-[var(--color-primary-light)] font-bold rounded-2xl shadow-sm transition-all flex items-center justify-center;
+        }
+        .btn-sci {
+          @apply bg-black/5 dark:bg-white/5 text-[#52525b] dark:text-[#a1a1aa] hover:bg-black/10 dark:hover:bg-white/10 rounded-xl font-bold transition-all flex items-center justify-center;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 4px;
+          height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(161, 161, 170, 0.5);
+          border-radius: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: rgba(161, 161, 170, 0.8);
+        }
+      `}</style>
     </div>
   );
 }
