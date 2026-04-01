@@ -31,7 +31,7 @@ const EMPTY = {
   servings: 1,
   ingredients: "",
   description: "",
-  image_url: "",
+  images: [],
   difficulty: "easy",
   calories: "",
 };
@@ -124,7 +124,7 @@ export default function RecipeForm({ recipe, onSave, onClose, loading }) {
       cook_time: Number(form.cook_time) || 0,
       servings: Number(form.servings) || 1,
       calories: form.calories ? Number(form.calories) : null,
-      image_url: form.image_url || null,
+      images: form.images.filter(url => url.trim() !== ""),
     });
   };
 
@@ -305,20 +305,48 @@ export default function RecipeForm({ recipe, onSave, onClose, loading }) {
               </Field>
             </div>
 
-            {/* Image URL */}
-            <Field label={t("form.label_img")}>
-              <div className="relative">
-                <ImageIcon
-                  size={14}
-                  className={`absolute left-3 top-1/2 -translate-y-1/2 ${colors.textMuted}`}
-                />
-                <input
-                  type="url"
-                  placeholder={t("form.placeholder_img")}
-                  value={form.image_url}
-                  onChange={(e) => set("image_url", e.target.value)}
-                  className={`w-full pl-9 pr-4 py-2.5 rounded-xl border ${colors.border} ${colors.inputBg} ${colors.text} ${colors.placeholder} ${colors.borderFocus} focus:ring-2 focus:outline-none transition-all text-sm`}
-                />
+            {/* Images Array */}
+            <Field label={t("form.label_img") || "Photos"}>
+              <div className="space-y-3">
+                {form.images.map((imgUrl, idx) => (
+                  <div key={idx} className="relative flex gap-2 items-center animate-slide-in">
+                    <div className="relative flex-1">
+                      <ImageIcon
+                        size={14}
+                        className={`absolute left-3 top-1/2 -translate-y-1/2 ${colors.textMuted}`}
+                      />
+                      <input
+                        type="url"
+                        placeholder="https://..."
+                        value={imgUrl}
+                        onChange={(e) => {
+                          const newImages = [...form.images];
+                          newImages[idx] = e.target.value;
+                          set("images", newImages);
+                        }}
+                        className={`w-full pl-9 pr-4 py-2.5 rounded-xl border ${colors.border} ${colors.inputBg} ${colors.text} ${colors.placeholder} ${colors.borderFocus} focus:ring-2 focus:outline-none transition-all text-sm`}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const newImages = form.images.filter((_, i) => i !== idx);
+                        set("images", newImages);
+                      }}
+                      className={`p-2.5 rounded-xl border border-red-500/20 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors`}
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
+                ))}
+                
+                <button
+                  type="button"
+                  onClick={() => set("images", [...form.images, ""])}
+                  className={`w-full py-2.5 rounded-xl border-2 border-dashed ${colors.border} text-indigo-500 font-semibold text-sm hover:border-indigo-500/50 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition-all flex items-center justify-center gap-2`}
+                >
+                  <Plus size={16} /> Add Photo
+                </button>
               </div>
             </Field>
 

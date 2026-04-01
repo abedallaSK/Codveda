@@ -6,23 +6,12 @@ import {
   Sun,
   Palette,
   Globe,
-  User,
-  Bell,
-  Shield,
-  LogOut,
   Sparkles,
   ChevronRight,
   Check,
-  Upload,
-  Camera,
   Monitor,
-  Smartphone,
-  Tablet,
   Languages,
-  Key,
-  Trash2,
   Save,
-  X,
 } from "lucide-react";
 
 export default function Settings() {
@@ -30,7 +19,6 @@ export default function Settings() {
   const { lang, setLang, t } = useLanguage();
   const isDark = theme === "dark";
   const [activeSection, setActiveSection] = useState("appearance");
-  const [previewDevice, setPreviewDevice] = useState("desktop");
   const [showAccentPicker, setShowAccentPicker] = useState(false);
 
   // Accent color configuration
@@ -70,24 +58,6 @@ export default function Settings() {
       label: "Language",
       icon: Languages,
       desc: "Locale & translations",
-    },
-    {
-      id: "notifications",
-      label: "Notifications",
-      icon: Bell,
-      desc: "Alerts & preferences",
-    },
-    {
-      id: "privacy",
-      label: "Privacy",
-      icon: Shield,
-      desc: "Data & security settings",
-    },
-    {
-      id: "account",
-      label: "Account",
-      icon: User,
-      desc: "Profile & authentication",
     },
   ];
 
@@ -140,7 +110,7 @@ export default function Settings() {
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg ${currentAccent.bg} ${currentAccent.bg.replace("600", "700").replace("500", "600")} text-white font-medium text-sm transition-all hover:shadow-lg active:scale-95`}
               >
                 <Save size={14} />
-                <span className="hidden sm:inline">Save Changes</span>
+                <span className="hidden sm:inline">Save</span>
               </button>
             </div>
           </div>
@@ -349,85 +319,6 @@ export default function Settings() {
                     </div>
                   )}
                 </section>
-
-                {/* Device Preview Card */}
-                <section
-                  className={`${colors.card} rounded-2xl border ${colors.border} p-6 ${colors.shadow} shadow-lg`}
-                >
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className={`p-2 rounded-lg ${currentAccent.bg}/10`}>
-                      <Smartphone size={18} className={currentAccent.text} />
-                    </div>
-                    <div>
-                      <h2 className="font-bold text-lg">Preview</h2>
-                      <p className={`text-sm ${colors.textMuted}`}>
-                        See how it looks on different devices
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-2 mb-4">
-                    {[
-                      { id: "mobile", icon: Smartphone, label: "Mobile" },
-                      { id: "tablet", icon: Tablet, label: "Tablet" },
-                      { id: "desktop", icon: Monitor, label: "Desktop" },
-                    ].map((device) => {
-                      const Icon = device.icon;
-                      return (
-                        <button
-                          key={device.id}
-                          onClick={() => setPreviewDevice(device.id)}
-                          className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                            previewDevice === device.id
-                              ? `${currentAccent.bg} text-white`
-                              : `${colors.inputBg} ${colors.textSecondary} hover:${colors.cardHover}`
-                          }`}
-                        >
-                          <Icon size={14} />
-                          <span className="hidden sm:inline">
-                            {device.label}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Preview Frame */}
-                  <div
-                    className={`relative mx-auto rounded-2xl overflow-hidden border ${colors.border} ${colors.inputBg}`}
-                    style={{
-                      maxWidth:
-                        previewDevice === "mobile"
-                          ? "320px"
-                          : previewDevice === "tablet"
-                            ? "768px"
-                            : "100%",
-                      aspectRatio:
-                        previewDevice === "mobile"
-                          ? "9/19"
-                          : previewDevice === "tablet"
-                            ? "4/3"
-                            : "16/9",
-                    }}
-                  >
-                    <div className={`absolute inset-0 ${currentAccent.bg}/5`} />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-center">
-                        <div className={`text-4xl mb-2`}>🍲</div>
-                        <div className={`font-bold ${colors.textSecondary}`}>
-                          Chef Master
-                        </div>
-                        <div className={`text-xs ${colors.textMuted}`}>
-                          Preview Mode
-                        </div>
-                      </div>
-                    </div>
-                    {/* Device frame indicator */}
-                    {previewDevice === "mobile" && (
-                      <div className="absolute inset-0 border-4 border-gray-300 dark:border-gray-600 rounded-3xl pointer-events-none" />
-                    )}
-                  </div>
-                </section>
               </div>
             )}
 
@@ -510,337 +401,8 @@ export default function Settings() {
                 )}
               </div>
             )}
-
-            {/* Notifications Section */}
-            {activeSection === "notifications" && (
-              <div className="space-y-6 animate-fade-in">
-                <section
-                  className={`${colors.card} rounded-2xl border ${colors.border} p-6 ${colors.shadow} shadow-lg`}
-                >
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className={`p-2 rounded-lg ${currentAccent.bg}/10`}>
-                      <Bell size={18} className={currentAccent.text} />
-                    </div>
-                    <div>
-                      <h2 className="font-bold text-lg">
-                        Notification Preferences
-                      </h2>
-                      <p className={`text-sm ${colors.textMuted}`}>
-                        Control how you receive updates
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    {[
-                      {
-                        id: "recipes",
-                        label: "New Recipes",
-                        desc: "Get notified when new recipes are added",
-                        enabled: true,
-                      },
-                      {
-                        id: "favorites",
-                        label: "Favorites Update",
-                        desc: "Changes to your saved recipes",
-                        enabled: true,
-                      },
-                      {
-                        id: "tips",
-                        label: "Chef Tips",
-                        desc: "Weekly cooking tips and tricks",
-                        enabled: false,
-                      },
-                      {
-                        id: "promotions",
-                        label: "Promotions",
-                        desc: "Special offers and premium features",
-                        enabled: false,
-                      },
-                    ].map((pref) => (
-                      <div
-                        key={pref.id}
-                        className={`flex items-center justify-between p-4 rounded-xl ${colors.inputBg}`}
-                      >
-                        <div>
-                          <div
-                            className={`font-medium text-sm ${colors.textSecondary}`}
-                          >
-                            {pref.label}
-                          </div>
-                          <div className={`text-xs ${colors.textMuted}`}>
-                            {pref.desc}
-                          </div>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            defaultChecked={pref.enabled}
-                            className="sr-only peer"
-                          />
-                          <div
-                            className={`w-11 h-6 rounded-full peer peer-focus:ring-2 ${currentAccent.ringSoft} ${
-                              isDark
-                                ? "bg-gray-700 peer-checked:bg-indigo-600"
-                                : "bg-gray-300 peer-checked:bg-indigo-600"
-                            } peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all`}
-                          />
-                        </label>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              </div>
-            )}
-
-            {/* Privacy Section */}
-            {activeSection === "privacy" && (
-              <div className="space-y-6 animate-fade-in">
-                <section
-                  className={`${colors.card} rounded-2xl border ${colors.border} p-6 ${colors.shadow} shadow-lg`}
-                >
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className={`p-2 rounded-lg ${currentAccent.bg}/10`}>
-                      <Shield size={18} className={currentAccent.text} />
-                    </div>
-                    <div>
-                      <h2 className="font-bold text-lg">Privacy & Security</h2>
-                      <p className={`text-sm ${colors.textMuted}`}>
-                        Manage your data and access
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    {[
-                      {
-                        id: "analytics",
-                        label: "Usage Analytics",
-                        desc: "Help improve the app with anonymous data",
-                        enabled: true,
-                      },
-                      {
-                        id: "personalization",
-                        label: "Personalized Content",
-                        desc: "Tailor recommendations based on your activity",
-                        enabled: true,
-                      },
-                      {
-                        id: "sharing",
-                        label: "Social Sharing",
-                        desc: "Allow sharing recipes with friends",
-                        enabled: false,
-                      },
-                    ].map((pref) => (
-                      <div
-                        key={pref.id}
-                        className={`flex items-center justify-between p-4 rounded-xl ${colors.inputBg}`}
-                      >
-                        <div>
-                          <div
-                            className={`font-medium text-sm ${colors.textSecondary}`}
-                          >
-                            {pref.label}
-                          </div>
-                          <div className={`text-xs ${colors.textMuted}`}>
-                            {pref.desc}
-                          </div>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            defaultChecked={pref.enabled}
-                            className="sr-only peer"
-                          />
-                          <div
-                            className={`w-11 h-6 rounded-full peer peer-focus:ring-2 ${currentAccent.ringSoft} ${
-                              isDark
-                                ? "bg-gray-700 peer-checked:bg-indigo-600"
-                                : "bg-gray-300 peer-checked:bg-indigo-600"
-                            } peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all`}
-                          />
-                        </label>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                {/* Danger Zone */}
-                <section
-                  className={`rounded-2xl border border-red-500/30 p-6 bg-red-500/5`}
-                >
-                  <div className="flex items-center gap-3 mb-4">
-                    <Trash2 size={18} className="text-red-500" />
-                    <div>
-                      <h3 className="font-bold text-lg text-red-500">
-                        Danger Zone
-                      </h3>
-                      <p className="text-sm text-red-500/70">
-                        Irreversible actions
-                      </p>
-                    </div>
-                  </div>
-                  <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all text-sm font-medium">
-                    <Trash2 size={14} />
-                    Delete Account
-                  </button>
-                </section>
-              </div>
-            )}
-
-            {/* Account Section */}
-            {activeSection === "account" && (
-              <div className="space-y-6 animate-fade-in">
-                {/* Profile Card */}
-                <section
-                  className={`${colors.card} rounded-2xl border ${colors.border} p-6 ${colors.shadow} shadow-lg`}
-                >
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className={`p-2 rounded-lg ${currentAccent.bg}/10`}>
-                      <User size={18} className={currentAccent.text} />
-                    </div>
-                    <div>
-                      <h2 className="font-bold text-lg">Profile Information</h2>
-                      <p className={`text-sm ${colors.textMuted}`}>
-                        Manage your account details
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row items-center gap-6 mb-6">
-                    <div className="relative">
-                      <div
-                        className="w-20 h-20 rounded-2xl flex items-center justify-center text-3xl shadow-lg"
-                        style={{
-                          background: `linear-gradient(135deg, ${currentAccent.hex}, ${currentAccent.hex}cc)`,
-                        }}
-                      >
-                        👨‍🍳
-                      </div>
-                      <button
-                        className={`absolute -bottom-1 -right-1 p-2 rounded-full ${currentAccent.bg} text-white shadow-lg hover:scale-105 transition-transform`}
-                      >
-                        <Camera size={14} />
-                      </button>
-                    </div>
-                    <div className="text-center sm:text-left">
-                      <div className={`font-bold text-lg ${colors.text}`}>
-                        Chef Master
-                      </div>
-                      <div className={`text-sm ${colors.textMuted}`}>
-                        pro@chefmaster.app
-                      </div>
-                      <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${currentAccent.bg}/10 ${currentAccent.text} mt-1`}
-                      >
-                        <Sparkles size={10} /> Pro Member
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        className={`block text-xs font-medium ${colors.textMuted} mb-1`}
-                      >
-                        Display Name
-                      </label>
-                      <input
-                        type="text"
-                        defaultValue="Chef Master"
-                        className={`w-full px-4 py-2.5 rounded-xl border ${colors.border} ${colors.inputBg} ${colors.text} focus:outline-none focus:ring-2 ${currentAccent.ringSoft} ${colors.borderFocus}`}
-                      />
-                    </div>
-                    <div>
-                      <label
-                        className={`block text-xs font-medium ${colors.textMuted} mb-1`}
-                      >
-                        Email
-                      </label>
-                      <input
-                        type="email"
-                        defaultValue="pro@chefmaster.app"
-                        className={`w-full px-4 py-2.5 rounded-xl border ${colors.border} ${colors.inputBg} ${colors.text} focus:outline-none focus:ring-2 ${currentAccent.ringSoft} ${colors.borderFocus}`}
-                      />
-                    </div>
-                  </div>
-                </section>
-
-                {/* Security Card */}
-                <section
-                  className={`${colors.card} rounded-2xl border ${colors.border} p-6 ${colors.shadow} shadow-lg`}
-                >
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className={`p-2 rounded-lg ${currentAccent.bg}/10`}>
-                      <Key size={18} className={currentAccent.text} />
-                    </div>
-                    <div>
-                      <h2 className="font-bold text-lg">Security</h2>
-                      <p className={`text-sm ${colors.textMuted}`}>
-                        Protect your account
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <button
-                      className={`w-full flex items-center justify-between p-4 rounded-xl ${colors.inputBg} hover:${colors.cardHover} transition-all`}
-                    >
-                      <div className="text-left">
-                        <div
-                          className={`font-medium text-sm ${colors.textSecondary}`}
-                        >
-                          Change Password
-                        </div>
-                        <div className={`text-xs ${colors.textMuted}`}>
-                          Update your login credentials
-                        </div>
-                      </div>
-                      <ChevronRight size={18} className={colors.textMuted} />
-                    </button>
-                    <button
-                      className={`w-full flex items-center justify-between p-4 rounded-xl ${colors.inputBg} hover:${colors.cardHover} transition-all`}
-                    >
-                      <div className="text-left">
-                        <div
-                          className={`font-medium text-sm ${colors.textSecondary}`}
-                        >
-                          Two-Factor Authentication
-                        </div>
-                        <div className={`text-xs ${colors.textMuted}`}>
-                          Add an extra layer of security
-                        </div>
-                      </div>
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-500`}
-                      >
-                        Setup
-                      </span>
-                    </button>
-                  </div>
-                </section>
-
-                {/* Sign Out */}
-                <button
-                  className={`w-full flex items-center justify-center gap-2 p-4 rounded-xl border border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white transition-all font-medium`}
-                >
-                  <LogOut size={18} />
-                  Sign Out
-                </button>
-              </div>
-            )}
           </main>
         </div>
-      </div>
-
-      {/* Floating Save Bar (Mobile) */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-gray-900/90 to-transparent pointer-events-none">
-        <button
-          className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl ${currentAccent.bg} text-white font-medium shadow-lg pointer-events-active active:scale-95 transition-transform`}
-        >
-          <Save size={18} />
-          Save All Changes
-        </button>
       </div>
     </div>
   );

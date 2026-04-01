@@ -18,6 +18,7 @@ export default function Dashboard({
   recipes,
   favorites = [],
   onViewAll,
+  onView,
 }) {
   const { t } = useLanguage();
   const { theme } = useTheme();
@@ -155,15 +156,16 @@ export default function Dashboard({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.05 }}
+                    onClick={() => onView && onView(recipe)}
                     className={`flex items-center gap-4 p-5 ${colors.bgAlt2} hover:${colors.bgAlt} transition-all group cursor-pointer`}
                   >
                     {/* Thumbnail */}
                     <div
                       className={`w-14 h-14 rounded-xl ${colors.bg} overflow-hidden flex-shrink-0 border ${colors.border} shadow-sm`}
                     >
-                      {recipe.image_url ? (
+                      {recipe.images && recipe.images.length > 0 ? (
                         <img
-                          src={recipe.image_url}
+                          src={recipe.images[0]}
                           alt={recipe.name}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />

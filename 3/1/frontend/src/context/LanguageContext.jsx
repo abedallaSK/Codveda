@@ -12,7 +12,8 @@ const translations = {
       addNew: 'Add Recipe',
       stats: 'Statistics',
       total: 'Total Recipes',
-      categories: 'Categories'
+      categories: 'Categories',
+      navigation: 'Navigation'
     },
     dashboard: {
       overview: 'Overview',
@@ -98,7 +99,8 @@ const translations = {
       addNew: 'إضافة وصفة',
       stats: 'الإحصائيات',
       total: 'إجمالي الوصفات',
-      categories: 'التصنيفات'
+      categories: 'التصنيفات',
+      navigation: 'التنقل'
     },
     dashboard: {
       overview: 'نظرة عامة',
@@ -184,7 +186,8 @@ const translations = {
       addNew: 'הוסף מתכון',
       stats: 'סטטיסטיקה',
       total: 'סה"כ מתכונים',
-      categories: 'קטגוריות'
+      categories: 'קטגוריות',
+      navigation: 'ניווט'
     },
     dashboard: {
       overview: 'סקירה כללית',

@@ -63,6 +63,7 @@ const DIFF = {
 export default function RecipeCard({
   recipe,
   onEdit,
+  onView,
   onDelete,
   listView = false,
   isFav,
@@ -148,13 +149,14 @@ export default function RecipeCard({
   if (listView) {
     return (
       <div
+        onClick={() => onView && onView(recipe)}
         className={`flex items-center gap-4 p-4 rounded-2xl ${colors.bgAlt} border ${colors.border} hover:${colors.borderLight} hover:shadow-md transition-all group cursor-pointer animate-slide-in`}
       >
         {/* Thumbnail */}
         <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 border border-gray-200 dark:border-gray-700 shadow-sm">
-          {recipe.image_url ? (
+          {recipe.images && recipe.images.length > 0 ? (
             <img
-              src={recipe.image_url}
+              src={recipe.images[0]}
               alt={recipe.name}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
             />
@@ -217,13 +219,14 @@ export default function RecipeCard({
   // Grid/Card view layout
   return (
     <article
+      onClick={() => onView && onView(recipe)}
       className={`group rounded-3xl overflow-hidden ${colors.bgAlt} border ${colors.border} shadow-sm hover:shadow-xl transition-all duration-300 animate-zoom-in cursor-pointer`}
     >
       {/* Image Section */}
       <div className="aspect-video relative overflow-hidden">
-        {recipe.image_url ? (
+        {recipe.images && recipe.images.length > 0 ? (
           <img
-            src={recipe.image_url}
+            src={recipe.images[0]}
             alt={recipe.name}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
           />

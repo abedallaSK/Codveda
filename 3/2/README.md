@@ -40,7 +40,7 @@ This system provides a high-security authentication flow with a "Crypto-Noir" ae
 ### 3. Frontend (Vue) Setup
 1. Navigate to the frontend-vue directory:
    ```bash
-   cd frontend-vue
+   cd frontend
    ```
 2. Install dependencies:
    ```bash

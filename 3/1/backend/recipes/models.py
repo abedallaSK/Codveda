@@ -20,7 +20,7 @@ class Recipe(models.Model):
     servings = models.PositiveIntegerField(default=1)
     ingredients = models.TextField(help_text='List ingredients, one per line')
     description = models.TextField(help_text='Step-by-step instructions')
-    image_url = models.URLField(blank=True, null=True)
+    images = models.JSONField(default=list, blank=True)
     difficulty = models.CharField(
         max_length=20,
         choices=[('easy', 'Easy'), ('medium', 'Medium'), ('hard', 'Hard')],

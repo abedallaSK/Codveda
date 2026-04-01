@@ -130,12 +130,7 @@ export default function Sidebar({
             <div
               className={`font-extrabold text-base tracking-tight ${colors.text}`}
             >
-              {lang === "ar" ? "وصفات الطعام" : "Chef Master"}
-            </div>
-            <div
-              className={`text-[10px] uppercase tracking-widest ${colors.textMuted} font-bold`}
-            >
-              Premium Dashboard
+              { "Chef SK"}
             </div>
           </div>
         </div>

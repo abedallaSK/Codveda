@@ -8,6 +8,7 @@ export default function RecipeList({
   recipes,
   loading,
   onEdit,
+  onView,
   onDelete,
   viewMode,
   favorites,
@@ -79,18 +80,76 @@ export default function RecipeList({
   // List view layout
   if (viewMode === "list") {
     return (
-      <div className="space-y-4">
-        {recipes.map((recipe) => (
-          <RecipeCard
-            key={recipe.id}
-            recipe={recipe}
-            onEdit={onEdit}
-            onDelete={onDelete}
-            listView
-            isFav={favorites?.includes(recipe.id)}
-            onToggleFav={() => onToggleFavorite(recipe.id)}
-          />
-        ))}
+      <div className={`overflow-x-auto rounded-2xl border ${colors.border} ${colors.bgAlt} shadow-sm animate-fade-in`}>
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className={`border-b ${colors.border} text-xs uppercase tracking-wider ${colors.textMuted} font-semibold`}>
+              <th className="px-6 py-4">Image</th>
+              <th className="px-6 py-4">Recipe Info</th>
+              <th className="px-6 py-4">Category</th>
+              <th className="px-6 py-4">Time</th>
+              <th className="px-6 py-4 text-center">Difficulty</th>
+              <th className="px-6 py-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody className={`divide-y ${colors.border}`}>
+            {recipes.map((recipe) => (
+              <tr key={recipe.id} className={`group hover:${isDark ? 'bg-gray-700/50' : 'bg-gray-50'} transition-colors cursor-pointer`} onClick={() => onView && onView(recipe)}>
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <div className={`w-14 h-14 rounded-xl border ${colors.border} overflow-hidden flex-shrink-0 ${colors.skeletonBg}`}>
+                    {recipe.images && recipe.images.length > 0 ? (
+                      <img src={recipe.images[0]} alt={recipe.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center opacity-30 text-2xl">🍲</div>
+                    )}
+                  </div>
+                </td>
+                <td className="px-6 py-4">
+                  <div className={`font-bold text-base ${colors.text} truncate max-w-[200px] sm:max-w-xs group-hover:text-indigo-500 transition-colors`}>{recipe.name}</div>
+                  <div className={`text-xs ${colors.textMuted} truncate max-w-[200px] sm:max-w-xs mt-1`}>{recipe.description || 'No description available.'}</div>
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-indigo-500 bg-indigo-500/10`}>
+                    {recipe.type_display || recipe.type}
+                  </span>
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <div className={`text-sm font-medium ${colors.text}`}>{(recipe.total_time || (recipe.prep_time + recipe.cook_time))} min</div>
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap text-center">
+                  <span className={`inline-flex items-center justify-center min-w-[70px] px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border ${recipe.difficulty === 'easy' ? 'text-emerald-500 border-emerald-500/30' : recipe.difficulty === 'medium' ? 'text-amber-500 border-amber-500/30' : 'text-rose-500 border-rose-500/30'}`}>
+                    {recipe.difficulty}
+                  </span>
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap text-right">
+                  <div className="flex items-center justify-end gap-2">
+                    <button
+                      onClick={(e) => { e.stopPropagation(); onToggleFavorite(recipe.id); }}
+                      className={`p-2 rounded-lg transition-colors ${favorites?.includes(recipe.id) ? 'text-rose-500 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20' : `${colors.textMuted} hover:${colors.text} hover:bg-gray-100 dark:hover:bg-gray-700`}`}
+                      title={t('common.addFav')}
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill={favorites?.includes(recipe.id) ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); onEdit(recipe); }}
+                      className={`p-2 rounded-lg transition-colors text-indigo-500 bg-indigo-50 dark:bg-indigo-500/10 hover:bg-indigo-100 dark:hover:bg-indigo-500/20`}
+                      title="Edit"
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+                    </button>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); onDelete(recipe); }}
+                      className={`p-2 rounded-lg transition-colors text-red-500 bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20`}
+                      title={t('common.delete')}
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     );
   }
@@ -107,6 +166,7 @@ export default function RecipeList({
           <RecipeCard
             recipe={recipe}
             onEdit={onEdit}
+            onView={onView}
             onDelete={onDelete}
             isFav={favorites?.includes(recipe.id)}
             onToggleFav={() => onToggleFavorite(recipe.id)}

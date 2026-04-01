@@ -8,6 +8,7 @@ import RecipeForm from "./components/RecipeForm";
 import DeleteModal from "./components/DeleteModal";
 import Dashboard from "./components/Dashboard";
 import Settings from "./components/Settings";
+import RecipeDetail from "./components/RecipeDetail";
 import { useLanguage } from "./context/LanguageContext";
 import { useTheme } from "./context/ThemeContext";
 import { Search, List, Grid3x3, ArrowUpDown, ChevronDown } from "lucide-react";
@@ -29,6 +30,7 @@ export default function App() {
   const [sortBy, setSortBy] = useState("newest");
   const [formOpen, setFormOpen] = useState(false);
   const [editRecipe, setEditRecipe] = useState(null);
+  const [viewRecipe, setViewRecipe] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [currentView, setCurrentView] = useState("recipes");
   const [favorites, setFavorites] = useState(() =>
@@ -218,6 +220,7 @@ export default function App() {
               recipes={recipes}
               favorites={favorites}
               onViewAll={() => setCurrentView("recipes")}
+              onView={setViewRecipe}
             />
           ) : currentView === "settings" ? (
             <Settings />
@@ -322,6 +325,7 @@ export default function App() {
                 }
                 loading={loading}
                 onEdit={handleEdit}
+                onView={setViewRecipe}
                 onDelete={setDeleteTarget}
                 viewMode={viewMode}
                 favorites={favorites}
@@ -333,6 +337,9 @@ export default function App() {
       </div>
 
       {/* Modals */}
+      {viewRecipe && (
+        <RecipeDetail recipe={viewRecipe} onClose={() => setViewRecipe(null)} />
+      )}
       {formOpen && (
         <RecipeForm
           recipe={editRecipe}

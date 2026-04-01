@@ -20,7 +20,7 @@ class RecipeSerializer(serializers.ModelSerializer):
             'servings',
             'ingredients',
             'description',
-            'image_url',
+            'images',
             'difficulty',
             'difficulty_display',
             'calories',
