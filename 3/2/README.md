@@ -1,23 +1,24 @@
-# Nexus Crypto-Noir Authentication System
+# Nexus Full-Stack Authentication System
 
-A premium, full-stack authentication system featuring **Refresh Token Rotation**, **Vue 3**, and the brand new **Tailwind CSS v4**.
+A premium, full-stack authentication system featuring **Refresh Token Rotation**, **React**, and **Tailwind CSS**.
 
 ## 🚀 Overview
-This system provides a high-security authentication flow with a "Crypto-Noir" aesthetic. It handles short-lived access tokens and long-lived refresh tokens seamlessly in the background using Axios interceptors and Pinia state management.
+This system provides a high-security authentication flow. It seamlessly handles short-lived access tokens and long-lived refresh tokens in the background, incorporates granular advanced device tracking, and integrates Google OAuth login functionality.
 
 ### Key Features
-- **Silent Refresh**: Automatically renews access tokens without user interruption.
-- **Tailwind CSS v4**: Leveraging the latest CSS utility engine for a lightning-fast, modern UI.
-- **Crypto-Noir Aesthetic**: Animated scanlines, holographic glassmorphism, and technical typography.
-- **Secure Backend**: Password hashing via Bcrypt and multi-session tracking in MongoDB.
+- **Device Management**: Advanced session tracking with IP address and exact client logic for targeted remote revocation.
+- **Silent Refresh**: Automatically renews access tokens without user interruption via an Axios interceptor cascade.
+- **Google OAuth**: Fast login bypass using secure native UI standards.
+- **Tailwind UI**: Modern clean aesthetic for forms and data displays.
+- **Secure Backend**: Password hashing via Bcrypt and scalable database configurations via Sequelize (PostgreSQL).
 
 ---
 
 ## 🛠️ Getting Started
 
 ### 1. Prerequisites
-- **Node.js** (v18+)
-- **MongoDB** (Local instance or Atlas connection string)
+- **Node.js** (v16+)
+- **PostgreSQL** (Local instance running)
 
 ### 2. Backend Setup
 1. Navigate to the backend directory:
@@ -29,16 +30,20 @@ This system provides a high-security authentication flow with a "Crypto-Noir" ae
    npm install
    ```
 3. Configure your environment:
-   - Open `.env` and ensure `MONGO_URI` is correct.
-   - Example URI for local: `mongodb://127.0.0.1:27017/auth_crypto`
-4. Start the server:
+   - Copy `.env.example` to `.env` using `cp .env.example .env`. 
+   - Add your `GOOGLE_CLIENT_ID` inside for OAuth functionality and confirm Postgres connection vars.
+4. Test the database (optional):
    ```bash
-   npm start
+   node test-db.js
+   ```
+5. Start the server:
+   ```bash
+   npm run dev
    ```
    *The API will be available at `http://localhost:5000`.*
 
-### 3. Frontend (Vue) Setup
-1. Navigate to the frontend-vue directory:
+### 3. Frontend Setup
+1. Navigate to the frontend directory:
    ```bash
    cd frontend
    ```
@@ -46,18 +51,19 @@ This system provides a high-security authentication flow with a "Crypto-Noir" ae
    ```bash
    npm install
    ```
-3. Launch the development server:
+3. Environment Setup
+   - Copy `.env.example` to `.env`. Ensure your `VITE_GOOGLE_CLIENT_ID` exists and mirrors the API token.
+4. Launch the development server:
    ```bash
    npm run dev
    ```
-4. Open the link displayed in the terminal (usually `http://localhost:5173`).
+5. Open the link displayed in the terminal (usually `http://localhost:5173`).
 
 ---
 
 ## 🏗️ Project Structure
-- **/backend**: Express server with JWT logic and User models.
-- **/frontend-vue**: Vue 3 application built with Vite and Tailwind v4.
-- **/brain**: AI-generated development logs and task tracking.
+- **/backend**: Express server with granular Device schema, OAuth endpoints, and robust JWT routing.
+- **/frontend**: React application loaded with Framer Motion, customized generic hooks, Context wrappers, and specific components matching API structures.
 
 ## 🔐 Security Note
-Refresh tokens are stored in the database and invalidated upon logout to prevent session hijacking. The frontend uses a secure Axios wrapper (`src/api/axios.js`) to handle all authentication overhead.
+Refresh tokens are mapped specifically to standard browser sessions to prevent blanket vulnerabilities. The frontend uses a highly secure Axios implementation wrapper (`src/api/axios.js`) dynamically managing header allocations across token states.

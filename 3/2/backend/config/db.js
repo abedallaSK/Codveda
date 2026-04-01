@@ -1,34 +1,35 @@
+// config/db.js
+
 const { Sequelize } = require("sequelize");
-require("dotenv").config();
 
 const sequelize = new Sequelize(
-  process.env.DB_NAME,
-  process.env.DB_USER,
-  process.env.DB_PASSWORD,
+  process.env.DB_NAME || "auth_db",
+  process.env.DB_USER || "postgres",
+  process.env.DB_PASSWORD || "password",
   {
     host: process.env.DB_HOST || "localhost",
     port: process.env.DB_PORT || 5432,
     dialect: "postgres",
-    logging: false,
+    logging: process.env.NODE_ENV === "development" ? console.log : false,
     pool: {
-      max: 10,
+      max: 5,
       min: 0,
       acquire: 30000,
       idle: 10000,
     },
-  },
+  }
 );
+
 
 const connectDB = async () => {
   try {
     await sequelize.authenticate();
     console.log("✅ PostgreSQL Connected");
-    await sequelize.sync({ force: true });
-    console.log("✅ Database synchronized");
 
-    return sequelize;
+    await sequelize.sync({ force: false });  
+    console.log("✅ Database synchronized");
   } catch (error) {
-    console.error("❌ Error:", error.message);
+    console.error("❌ Database connection error:", error);
     process.exit(1);
   }
 };

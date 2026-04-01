@@ -7,6 +7,8 @@ import BackgroundEffect from "./components/BackgroundEffect";
 import LoadingSpinner from "./components/LoadingSpinner";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard";
 import Devices from "./pages/Devices";
 import Tokens from "./pages/Tokens";
@@ -50,6 +52,8 @@ const App = () => {
         <Routes location={location} key={location.pathname}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route
             path="/dashboard"
             element={
